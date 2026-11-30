@@ -45,7 +45,12 @@ h1,h2{font-family:var(--f-display);font-weight:400;letter-spacing:.01em;text-wra
 /* login */
 .login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-block:32px}
 .login .adbar{width:100%;max-width:400px}
-.adfoot{padding-block:8px 24px}
+.adfoot{padding-block:8px 24px;min-height:60px}
+#adSlot .adsbygoogle{display:block;width:100%}
+.shop{display:grid;gap:10px;margin-top:6px}
+.shop .btn{display:grid;gap:2px;text-align:left}
+.shop .btn small{font-weight:400;opacity:.85}
+.probtn{font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:0;border-radius:999px;padding:4px 10px}
 .appicon{width:64px;height:64px;border-radius:16px;display:block}
 .foot{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;align-items:center;font-size:12.5px;color:var(--muted);padding-block:14px calc(24px + env(safe-area-inset-bottom,0px))}
 .foot a{color:var(--muted)}.foot .linkbtn{font-size:12.5px}
@@ -73,6 +78,9 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 .who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 .pill{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--ad);color:var(--muted);font-weight:600}
 .pill.pro{background:var(--accent-soft);color:var(--accent)}
+button.pill{border:0;cursor:pointer}
+a.btn{text-decoration:none;color:inherit;text-align:center}
+a.btn.primary{color:var(--accent-ink)}
 .linkbtn{background:none;border:none;padding:4px;color:var(--muted);text-decoration:underline;font-size:13px}
 .adbar-zone{background:var(--surface);border-bottom:1px solid var(--line);padding-block:6px}
 .adbar{width:728px;max-width:100%;height:40px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;border:1px dashed var(--line);border-radius:6px;background:var(--ad);font-size:13px;color:var(--muted);overflow:hidden}
@@ -184,8 +192,10 @@ main{padding-block:16px 40px;display:grid;gap:16px}
 </style>
 
 <div id="app"></div>
+<div id="adSlot" class="wrap adfoot" hidden></div>
 
 <script src="firebase-config.js"></script>
+<script src="shop-config.js"></script>
 <script>
 // ============ GENRES ============
 const GENRES=[
@@ -713,6 +723,29 @@ const UI={
   "이걸 쓰면 반복 작업이 없어져서 영상 작업 속도가 빨라져요. 자주 쓰는 카메라, 조명, 스타일을 한 번만 유지해 두면 다음 영상부터 자동으로 들어가요.":["This removes repetitive work so you make videos faster. Keep your usual camera, lighting and style once, and they are added to every next video.","Elimina el trabajo repetitivo y acelera tus videos. Fija una vez tu cámara, luz y estilo habituales y se añadirán a cada video nuevo."],
   "나중에":["Later","Más tarde"],
   "Pro 구매는 곧 열려요.":["Pro purchase opens soon.","La compra Pro llegará pronto."],
+  "Pro 받기":["Get Pro","Obtener Pro"],
+  "Pro는 광고도 없어요.":["Pro also has no ads.","Pro tampoco tiene anuncios."],
+  "평생 Pro":["Lifetime Pro","Pro de por vida"],
+  "한 번만 결제하고 계속 써요":["Pay once, use it forever","Pagas una vez y es para siempre"],
+  "월 구독 Pro":["Monthly Pro","Pro mensual"],
+  " / 월":[" / month"," / mes"],
+  "매달 자동 결제 · 언제든 Google Play에서 해지":["Renews monthly · cancel anytime in Google Play","Se renueva cada mes · cancela cuando quieras en Google Play"],
+  "이미 샀어요 (구매 복원)":["I already bought it (restore)","Ya lo compré (restaurar)"],
+  "평생 Pro를 쓰고 있어요.":["You have Lifetime Pro.","Tienes Pro de por vida."],
+  "월 구독 Pro를 쓰고 있어요. {d}까지":["You have Monthly Pro, until {d}.","Tienes Pro mensual hasta el {d}."],
+  "구독 관리·해지 (Google Play)":["Manage or cancel (Google Play)","Gestionar o cancelar (Google Play)"],
+  "Pro는 Google 계정으로 로그인한 뒤 살 수 있어요. 그래야 폰을 바꾸거나 PC에서도 Pro가 그대로예요.":["Sign in with Google to buy Pro, so it stays with you on a new phone and on your PC.","Inicia sesión con Google para comprar Pro; así lo mantienes en otro móvil y en tu PC."],
+  "Google로 로그인하기":["Sign in with Google","Iniciar sesión con Google"],
+  "Pro는 Google Play에서 설치한 ShotCraft 앱에서 살 수 있어요. 산 다음 이 Google 계정으로 로그인하면 PC에서도 Pro예요.":["Buy Pro in the ShotCraft app from Google Play. Then sign in with this Google account and Pro works on your PC too.","Compra Pro en la app ShotCraft de Google Play. Luego inicia sesión con esta cuenta de Google y Pro funcionará también en tu PC."],
+  "Google Play에서 열기":["Open in Google Play","Abrir en Google Play"],
+  "고마워요! Pro가 켜졌어요":["Thank you! Pro is on","¡Gracias! Pro activado"],
+  "Pro가 켜졌어요":["Pro is on","Pro activado"],
+  "확인된 구매가 없어요":["No purchase found","No se encontró ninguna compra"],
+  "이 Google Play 계정에는 산 Pro가 없어요":["This Google Play account has no Pro purchase","Esta cuenta de Google Play no tiene compras Pro"],
+  "이 구매는 다른 Google 계정에 연결돼 있어요":["This purchase belongs to another Google account","Esta compra pertenece a otra cuenta de Google"],
+  "구매 복원은 Play 스토어에서 설치한 앱에서만 돼요":["Restore works only in the app installed from Google Play","Restaurar solo funciona en la app instalada desde Google Play"],
+  "결제는 됐지만 확인이 늦어지고 있어요. 잠시 뒤 '구매 복원'을 눌러 주세요.":["Payment went through but confirming is slow. Tap 'restore' in a moment.","El pago se hizo pero la confirmación tarda. Toca 'restaurar' en un momento."],
+  "결제를 시작하지 못했어요. 잠시 후 다시 해 주세요.":["Couldn't start the payment. Please try again shortly.","No se pudo iniciar el pago. Inténtalo de nuevo en un momento."],
   "닫기":["Close","Cerrar"],
   "바로 시작하기":["Start now","Empezar"],
   "가입 없이 바로 써요. 작업은 이 기기에 자동 저장돼요.":["No sign-up needed. Your work saves on this device automatically.","Sin registro. Tu trabajo se guarda solo en este dispositivo."],
@@ -778,7 +811,7 @@ QUALITY.forEach(q=>LISTS[q.key]=q.list);
 
 // ============ STATE ============
 const freshV=()=>({genre:null,subject:[],lens:[],comp:[],ratio:"16:9",dur:"8",...Object.fromEntries(QUALITY.map(q=>[q.key,[]]))});
-const S={user:null,step:0,v:freshV(),custom:{},pick:null,modal:null};
+const S={user:null,step:0,v:freshV(),custom:{},pick:null,modal:null,ent:null};
 let KEEP=[],LANG="ko";
 // each user on this device gets their own kept words and work in progress
 const uid=u=>u.guest?"guest":u.google?"g:"+u.uid:"u:"+u.name.normalize("NFC").toLowerCase();
@@ -790,9 +823,10 @@ try{const l=localStorage.getItem("pc_lang");if(LANGS.some(x=>x.id===l))LANG=l;}c
 try{const old=lsGet("pc_keep",null);if(Array.isArray(old)){if(S.user&&!localStorage.getItem("pc_keep:"+uid(S.user)))lsSet("pc_keep:"+uid(S.user),old);localStorage.removeItem("pc_keep");}}catch(e){}
 const loadKeep=()=>{const k=S.user?lsGet("pc_keep:"+uid(S.user),[]):[];KEEP=Array.isArray(k)?k:[];};
 const saveKeep=()=>{if(S.user){lsSet("pc_keep:"+uid(S.user),KEEP);cloudDirty();}};
-// Pro codes entered on this device are remembered per user
-const proList=()=>{const l=lsGet("pc_pro",[]);return Array.isArray(l)?l:[];};
-const rememberPro=u=>{const l=proList();if(!l.includes(uid(u)))lsSet("pc_pro",[...l,uid(u)]);};
+// what this Google account paid for, as the purchase server last reported it (entitlements/{uid})
+// {lifetime:true} or {subExpiry:<ms>, subItem, subState}; a copy is kept for offline use
+const loadEnt=()=>{const e=S.user&&S.user.google?lsGet("pc_ent:"+uid(S.user),null):null;S.ent=e&&typeof e==="object"?e:null;};
+const entOn=e=>!!e&&(e.lifetime===true||(+e.subExpiry||0)>Date.now());
 // render() saves every time, so only a real change marks the work for cloud upload
 function saveWork(){
   if(!S.user)return;
@@ -811,13 +845,19 @@ function loadWork(){
   return true;
 }
 loadKeep();
-// 1.0 launches free: no ads and no Pro sale, so every feature is open to everyone.
-// Turn these on only once real ads / Google Play Billing (with server-side purchase acknowledgement) are wired in.
-const PLAN={ads:false,proSale:false};
-const APP_VERSION="1.0.0";
+// Pro sale and ads are switched on in shop-config.js. The sale needs Google sign-in (Firebase),
+// because the purchase server confirms each Google Play purchase and stores it per Google account.
+const SHOP=window.SHOTCRAFT_SHOP||{},ADS=window.SHOTCRAFT_ADS||{};
+const PLAN={
+  proSale:!!(SHOP.sale&&window.SHOTCRAFT_FIREBASE&&window.SHOTCRAFT_FIREBASE.apiKey&&SHOP.lifetime&&SHOP.monthly),
+  ads:!!(ADS.client&&ADS.slot&&/^ca-pub-\d+$/.test(ADS.client))
+};
+const PACKAGE_ID="io.github.dgon45.shotcraft";
+const PLAY_URL="https://play.google.com/store/apps/details?id="+PACKAGE_ID;
+const APP_VERSION="1.1.0";
 const SHARE_URL="https://dgon45.github.io/sturdy-eureka/";
 const CONTACT_EMAIL="dgon45@nate.com";
-const isPro=()=>!PLAN.proSale||!!(S.user&&S.user.pro);
+const isPro=()=>!PLAN.proSale||entOn(S.ent);
 const showAds=()=>PLAN.ads&&!isPro();
 const find=(list,id)=>(list||[]).find(x=>x.id===id);
 const isKept=key=>isPro()&&KEEP.includes(key);
@@ -989,26 +1029,12 @@ function legacyCopy(text,ok){
   done?ok():toast(tr("자동 복사가 막혀 있어요. 복사 버튼을 다시 눌러 주세요"));
 }
 function copyLive(){const t=buildPrompt();if(t)copyText(t);}
-// final prompt: guests see the ad popup first
-function copyFinal(){
-  const t=buildPrompt();if(!t)return;
-  if(!showAds()){copyText(t);return;}
-  startAd(1);
-}
-// two 5-second ads in a row before the copy
-function startAd(n){
-  S.modal={type:"ad",left:5,n};render();
-  const tick=setInterval(()=>{
-    if(!S.modal||S.modal.type!=="ad"){clearInterval(tick);return;}
-    S.modal.left--;render();
-    if(S.modal.left<=0)clearInterval(tick);
-  },1000);
-}
+function copyFinal(){const t=buildPrompt();if(t)copyText(t);}
 
 // ============ KEEP ============
 function toggleKeep(){
   if(!S.pick)return;
-  if(!isPro()){S.modal={type:"pro",err:""};render();return;}
+  if(!isPro()){openShop();return;}
   if(KEEP.includes(S.pick)){KEEP=KEEP.filter(k=>k!==S.pick);toast(tr("유지를 풀었어요"));}
   else{
     // one kept value per single-choice group
@@ -1019,19 +1045,132 @@ function toggleKeep(){
   saveKeep();
 }
 
+
+// ============ PRO SHOP (Google Play Billing inside the Play Store app) ============
+// The Play app (made with PWABuilder, "Play Billing" turned on) gives the page the Digital Goods API.
+// Buying: Play shows its own payment sheet -> the purchase token goes to the purchase server
+// (verifyPurchase), which checks it with Google, acknowledges it and saves it to entitlements/{uid}.
+// On the PC there is no Play Store, so Pro comes from the same Google account.
+const BILL={svc:null,tried:false,details:{},restored:false};
+async function billing(){
+  if(BILL.tried)return BILL.svc;
+  BILL.tried=true;
+  if(!("getDigitalGoodsService" in window)||!window.PaymentRequest)return null;
+  try{
+    BILL.svc=await window.getDigitalGoodsService("https://play.google.com/billing");
+    const ds=await BILL.svc.getDetails([SHOP.lifetime,SHOP.monthly]);
+    (ds||[]).forEach(d=>BILL.details[d.itemId]=d);
+  }catch(e){BILL.svc=null;}
+  return BILL.svc;
+}
+function priceOf(id){
+  const d=BILL.details[id];if(!d||!d.price)return "";
+  try{return new Intl.NumberFormat(LANG==="ko"?"ko-KR":LANG==="es"?"es":"en",{style:"currency",currency:d.price.currency}).format(+d.price.value);}
+  catch(e){return d.price.value+" "+d.price.currency;}
+}
+function setEnt(e){
+  if(!S.user||!S.user.google)return;
+  const was=isPro();
+  S.ent=e&&typeof e==="object"?{lifetime:e.lifetime===true,subExpiry:+e.subExpiry||0,subItem:e.subItem||"",subState:e.subState||""}:null;
+  lsSet("pc_ent:"+uid(S.user),S.ent);
+  if(!was&&isPro())applyKept();
+}
+// read what this account owns; a monthly plan that looks ended is checked again with Google once
+async function pullEnt(u){
+  if(!signedIn(u))return;
+  let e=null;
+  try{const snap=await CLOUD.db.collection("entitlements").doc(u.uid).get();e=snap.exists?snap.data():null;}catch(x){return;}
+  if(S.user!==u)return;
+  const before=isPro();setEnt(e);
+  if(e&&!e.lifetime&&e.subToken&&!entOn(e)&&!pullEnt.refreshed){
+    pullEnt.refreshed=true;
+    try{const r=await callFn("refreshPro");if(S.user===u)setEnt(r);}catch(x){}
+  }
+  if(!pullEnt.restored&&!isPro()){pullEnt.restored=true;restorePurchases(true);}
+  if(before!==isPro())render();
+}
+// send every purchase Play knows about on this phone to the server (also catches any not yet acknowledged)
+async function restorePurchases(quiet){
+  const u=S.user;
+  if(!PLAN.proSale||!u||!u.google)return;
+  const svc=await billing();
+  if(!svc){if(!quiet)toast(tr("구매 복원은 Play 스토어에서 설치한 앱에서만 돼요"));return;}
+  let list=[];try{list=await svc.listPurchases();}catch(e){}
+  list=(list||[]).filter(p=>p.itemId===SHOP.lifetime||p.itemId===SHOP.monthly);
+  if(!list.length){if(!quiet)toast(tr("이 Google Play 계정에는 산 Pro가 없어요"));return;}
+  for(const p of list){
+    try{const r=await callFn("verifyPurchase",{itemId:p.itemId,purchaseToken:p.purchaseToken});if(S.user===u)setEnt(r);}
+    catch(e){if(!quiet&&e&&/used-by-another-account/.test(e.message||""))toast(tr("이 구매는 다른 Google 계정에 연결돼 있어요"));}
+  }
+  render();
+  if(!quiet)toast(isPro()?tr("Pro가 켜졌어요"):tr("확인된 구매가 없어요"));
+}
+async function openShop(){
+  S.modal={type:"pro",err:"",busy:false};render();
+  if(PLAN.proSale&&S.user&&S.user.google){await billing();if(S.modal&&S.modal.type==="pro")render();}
+}
+async function buy(itemId){
+  const u=S.user;if(!S.modal||S.modal.busy||!u||!u.google)return;
+  const svc=await billing();if(!svc)return;
+  S.modal.busy=true;S.modal.err="";render();
+  let resp=null;
+  try{
+    const req=new PaymentRequest([{supportedMethods:"https://play.google.com/billing",data:{sku:itemId}}],
+      {total:{label:"Total",amount:{currency:"KRW",value:"0"}}}); // Play uses the Play Console price, not this
+    resp=await req.show();
+    const r=await callFn("verifyPurchase",{itemId,purchaseToken:resp.details.purchaseToken});
+    await resp.complete("success").catch(()=>{});
+    if(S.user===u)setEnt(r);
+    S.modal=null;render();toast(tr("고마워요! Pro가 켜졌어요"));
+  }catch(e){
+    if(resp)resp.complete("fail").catch(()=>{});
+    if(!S.modal)return;
+    S.modal.busy=false;
+    const m=e&&(e.name||"")+" "+(e.message||"");
+    // the payment itself may have gone through: Play keeps it, and the next start (or 'restore') confirms it
+    S.modal.err=/AbortError/.test(m)?"":resp?tr("결제는 됐지만 확인이 늦어지고 있어요. 잠시 뒤 '구매 복원'을 눌러 주세요."):tr("결제를 시작하지 못했어요. 잠시 후 다시 해 주세요.");
+    render();
+  }
+}
+function shopBody(){
+  if(!PLAN.proSale)return `<p class="note">${tr("Pro 구매는 곧 열려요.")}</p>`;
+  if(isPro()){
+    const e=S.ent||{};
+    return `<p class="note">${e.lifetime?tr("평생 Pro를 쓰고 있어요."):tr("월 구독 Pro를 쓰고 있어요. {d}까지",{d:new Date(e.subExpiry).toLocaleDateString(LANG)})}</p>
+      ${!e.lifetime?`<a class="btn" href="https://play.google.com/store/account/subscriptions?sku=${encodeURIComponent(SHOP.monthly)}&package=${PACKAGE_ID}" target="_blank" rel="noopener">${tr("구독 관리·해지 (Google Play)")}</a>`:""}`;
+  }
+  if(!S.user.google)return `<p class="note">${tr("Pro는 Google 계정으로 로그인한 뒤 살 수 있어요. 그래야 폰을 바꾸거나 PC에서도 Pro가 그대로예요.")}</p>
+    <button class="btn primary" type="button" id="shopLogin">${tr("Google로 로그인하기")}</button>`;
+  if(!BILL.svc)return `<p class="note">${tr("Pro는 Google Play에서 설치한 ShotCraft 앱에서 살 수 있어요. 산 다음 이 Google 계정으로 로그인하면 PC에서도 Pro예요.")}</p>
+    <a class="btn primary" href="${PLAY_URL}" target="_blank" rel="noopener">${tr("Google Play에서 열기")}</a>`;
+  const lp=priceOf(SHOP.lifetime),mp=priceOf(SHOP.monthly),dis=S.modal.busy?"disabled":"";
+  return `<div class="shop">
+    <button class="btn primary" type="button" data-buy="${esc(SHOP.lifetime)}" ${dis}><span>${tr("평생 Pro")}${lp?" · "+esc(lp):""}</span><small>${tr("한 번만 결제하고 계속 써요")}</small></button>
+    <button class="btn" type="button" data-buy="${esc(SHOP.monthly)}" ${dis}><span>${tr("월 구독 Pro")}${mp?" · "+esc(mp)+tr(" / 월"):""}</span><small>${tr("매달 자동 결제 · 언제든 Google Play에서 해지")}</small></button>
+    ${S.modal.err?`<div class="err">${esc(S.modal.err)}</div>`:""}
+    <button class="linkbtn" type="button" id="shopRestore" ${dis}>${tr("이미 샀어요 (구매 복원)")}</button>
+  </div>`;
+}
+
 // ============ RENDER ============
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const app=document.getElementById("app");
 
-function AdBarBanner(){
-  if(!showAds())return "";
-  return `<div class="adbar-zone"><div class="wrap"><div class="adbar" role="complementary" aria-label="${tr("광고")}">
-    <span class="adtag">AD</span><b>${tr("광고 자리 (728×40) · Pro로 바꾸면 사라져요")}</b><span class="adtag">${tr("광고")}</span>
-  </div></div></div>`;
-}
-function AdBottomBanner(){
-  if(!PLAN.ads)return "";
-  return `<div class="adbar" role="complementary" aria-label="${tr("광고")}"><span class="adtag">AD</span><b>${tr("광고 자리 (728×40) · 하단")}</b><span class="adtag">${tr("광고")}</span></div>`;
+// ============ ADS (Google AdSense) ============
+// one banner under the app for free users. It lives outside #app so re-drawing the screen
+// does not reload it; Pro users and the sign-in screen never load the ad script at all.
+const AD={loaded:false};
+function syncAds(){
+  const box=document.getElementById("adSlot");if(!box)return;
+  const on=!!S.user&&showAds();
+  box.hidden=!on;
+  if(!on||AD.loaded)return;
+  AD.loaded=true;
+  box.innerHTML=`<ins class="adsbygoogle" data-ad-client="${esc(ADS.client)}" data-ad-slot="${esc(String(ADS.slot))}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+  const sc=document.createElement("script");sc.async=true;sc.crossOrigin="anonymous";
+  sc.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+encodeURIComponent(ADS.client);
+  document.head.appendChild(sc);
+  try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
 }
 const langPick=()=>`<div class="langs" role="group" aria-label="${tr("언어")}">${LANGS.map(l=>`<button type="button" class="lang${l.id===LANG?" on":""}" data-lang="${l.id}" aria-pressed="${l.id===LANG}">${l.label}</button>`).join("")}</div>`;
 
@@ -1060,7 +1199,7 @@ function renderLogin(){
     <div class="err" id="loginErr" hidden></div>
     <button class="btn${CLOUD.on?"":" primary"}" type="button" id="guestBtn">${CLOUD.on?tr("게스트로 둘러보기"):tr("바로 시작하기")}</button>
     <div class="note">${CLOUD.on?tr("Google 계정으로 들어가면 폰과 PC에서 작업과 유지한 단어가 이어져요. 게스트는 이 기기에만 저장돼요."):tr("가입 없이 바로 써요. 작업은 이 기기에 자동 저장돼요.")}</div>
-  </div>${AdBottomBanner()}${footHtml()}</div>`;
+  </div>${footHtml()}</div>`;
   app.querySelectorAll(".lang").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
   const gb=document.getElementById("googleBtn");if(gb)gb.onclick=googleLogin;
   bindFoot();
@@ -1068,8 +1207,8 @@ function renderLogin(){
 }
 function saveUser(){try{localStorage.setItem("pc_user",JSON.stringify(S.user));}catch(e){}}
 function login(u){
-  if(u.pro)rememberPro(u);else if(proList().includes(uid(u)))u.pro=true;
-  S.user=u;saveUser();loadKeep();
+  delete u.pro;
+  S.user=u;saveUser();loadKeep();loadEnt();
   if(!loadWork())resetAll();
   render();scrollTo(0,0);
 }
@@ -1080,10 +1219,11 @@ function logout(){
   else if(u)lsSet("pc_last",uid(u));
   clearLocalSession();render();
 }
-function clearLocalSession(){S.user=null;KEEP=[];S.modal=null;try{localStorage.removeItem("pc_user");}catch(e){}S.v=freshV();S.custom={};S.step=0;S.pick=null;}
+function clearLocalSession(){S.user=null;S.ent=null;KEEP=[];S.modal=null;try{localStorage.removeItem("pc_user");}catch(e){}S.v=freshV();S.custom={};S.step=0;S.pick=null;}
 
 // ============ CLOUD: Google sign-in + sync (only when firebase-config.js is filled in) ============
-// users/{uid} = {keep, work, pro, t}; t is the time of the last change, the newer copy wins
+// users/{uid} = {keep, work, t}; t is the time of the last change, the newer copy wins
+// entitlements/{uid} = what was paid for; only the purchase server (functions/) can write it
 const FB="https://www.gstatic.com/firebasejs/10.12.2/";
 const CLOUD={on:!!(window.SHOTCRAFT_FIREBASE&&window.SHOTCRAFT_FIREBASE.apiKey),ready:null,auth:null,db:null,timer:null};
 const loadScript=src=>new Promise((ok,no)=>{const el=document.createElement("script");el.src=src;el.onload=ok;el.onerror=no;document.head.appendChild(el);});
@@ -1091,13 +1231,14 @@ function cloudInit(){
   if(!CLOUD.on)return Promise.reject(new Error("off"));
   if(!CLOUD.ready)CLOUD.ready=(async()=>{
     await loadScript(FB+"firebase-app-compat.js");
-    await Promise.all([loadScript(FB+"firebase-auth-compat.js"),loadScript(FB+"firebase-firestore-compat.js")]);
+    await Promise.all([loadScript(FB+"firebase-auth-compat.js"),loadScript(FB+"firebase-firestore-compat.js"),loadScript(FB+"firebase-functions-compat.js")]);
     if(!firebase.apps.length)firebase.initializeApp(window.SHOTCRAFT_FIREBASE);
     CLOUD.auth=firebase.auth();CLOUD.db=firebase.firestore();
   })().catch(e=>{CLOUD.ready=null;throw e;});
   return CLOUD.ready;
 }
 const cloudDoc=u=>CLOUD.db.collection("users").doc(u.uid);
+const callFn=(name,data)=>firebase.app().functions("asia-northeast3").httpsCallable(name)(data||{}).then(r=>r.data);
 const signedIn=u=>!!(u&&u.google&&CLOUD.auth&&CLOUD.auth.currentUser&&CLOUD.auth.currentUser.uid===u.uid);
 function cloudDirty(){
   if(!S.user||!S.user.google)return;
@@ -1109,7 +1250,7 @@ async function cloudPush(){
   const u=S.user;if(!signedIn(u))return;
   const k=uid(u);
   // JSON round trip drops undefined values, which Firestore refuses
-  const data=JSON.parse(JSON.stringify({keep:lsGet("pc_keep:"+k,[]),work:lsGet("pc_work:"+k,null),pro:!!u.pro,t:lsGet("pc_t:"+k,0)||Date.now()}));
+  const data=JSON.parse(JSON.stringify({keep:lsGet("pc_keep:"+k,[]),work:lsGet("pc_work:"+k,null),t:lsGet("pc_t:"+k,0)||Date.now()}));
   try{await cloudDoc(u).set(data);}catch(e){}
 }
 // take the cloud copy when it is newer than this device's, otherwise upload ours
@@ -1120,14 +1261,14 @@ async function cloudPull(){
   if(S.user!==u)return;
   const localT=lsGet("pc_t:"+k,0);
   let changed=false;
-  if(d&&d.pro&&!u.pro){S.user={...u,pro:true};saveUser();rememberPro(S.user);changed=true;}
+  if(PLAN.proSale)pullEnt(u);
   if(d&&(d.t||0)>localT){
     if(Array.isArray(d.keep))lsSet("pc_keep:"+k,d.keep);
     if(d.work)lsSet("pc_work:"+k,d.work);
     lsSet("pc_t:"+k,d.t);
     loadKeep();if(!loadWork())resetAll();
     changed=true;
-  }else if(!d||localT>(d.t||0)||(S.user.pro&&!d.pro))cloudPush();
+  }else if(!d||localT>(d.t||0)||"pro" in d)cloudPush();
   if(changed){render();toast(tr("동기화됨"));}
 }
 function loginErr(msg){const el=document.getElementById("loginErr");if(el){el.textContent=msg;el.hidden=!msg;}}
@@ -1161,7 +1302,6 @@ function finishGoogle(fu){
     const w=lsGet("pc_work:"+prev,null),kp=lsGet("pc_keep:"+prev,null);
     if(w)lsSet("pc_work:"+k,w);
     if(Array.isArray(kp))lsSet("pc_keep:"+k,kp);
-    if(proList().includes(prev))u.pro=true;
   }
   try{localStorage.removeItem("pc_last");}catch(e){}
   login(u);cloudPull();
@@ -1181,8 +1321,8 @@ async function deleteAccount(){
       else throw e;
     }
     const k=uid(u);
-    ["pc_work:","pc_keep:","pc_t:"].forEach(x=>{try{localStorage.removeItem(x+k);}catch(e){}});
-    lsSet("pc_pro",proList().filter(x=>x!==k));
+    ["pc_work:","pc_keep:","pc_t:","pc_ent:"].forEach(x=>{try{localStorage.removeItem(x+k);}catch(e){}});
+    try{localStorage.removeItem("pc_ent:"+k);}catch(e){}
     clearLocalSession();render();toast(tr("계정을 삭제했어요"));
   }catch(e){toast(tr("계정 삭제에 실패했어요. 다시 로그인한 뒤 해 주세요."));}
 }
@@ -1234,20 +1374,14 @@ function finalBody(){
     ${LANG==="en"&&t?`<pre class="prompt final noselect">${esc(t)}</pre>`:""}
     <button class="copy big" id="copyFinal" ${t?"":"disabled"}>${tr("최종 프롬프트 복사")}</button>
     ${enNote?`<div class="note">${enNote}</div>`:""}
-    ${showAds()?`<div class="note">${tr("게스트·일반 사용자는 복사 전에 짧은 광고가 두 번 나와요.")}</div>`:""}
     <button class="btn" id="resetBtn">${tr("처음부터 다시 만들기")}</button>`;
 }
 function modalHtml(){
   if(!S.modal)return "";
-  if(S.modal.type==="ad")return `<div class="modal" role="dialog" aria-modal="true" aria-label="${tr("광고")}"><div class="modal-card">
-    <div class="label">${tr("광고")} ${S.modal.n}/2</div>
-    <div class="adbox">${tr("광고 자리 (300×250)")}</div>
-    <button class="btn primary" id="adClose" ${S.modal.left>0?"disabled":""}>${S.modal.left>0?tr("{n}초 후 복사할 수 있어요",{n:`<span class="count">${S.modal.left}</span>`}):(S.modal.n<2?tr("다음 광고 보기"):tr("닫고 복사하기"))}</button>
-  </div></div>`;
   return `<div class="modal" role="dialog" aria-modal="true" aria-label="Pro"><div class="modal-card left">
-    <h3>${tr("유지 기능은 Pro 전용이에요")}</h3>
-    <p>${tr("이걸 쓰면 반복 작업이 없어져서 영상 작업 속도가 빨라져요. 자주 쓰는 카메라, 조명, 스타일을 한 번만 유지해 두면 다음 영상부터 자동으로 들어가요.")}</p>
-    <p class="note">${tr("Pro 구매는 곧 열려요.")}</p>
+    <h3>${isPro()&&PLAN.proSale?"ShotCraft Pro":tr("유지 기능은 Pro 전용이에요")}</h3>
+    <p>${tr("이걸 쓰면 반복 작업이 없어져서 영상 작업 속도가 빨라져요. 자주 쓰는 카메라, 조명, 스타일을 한 번만 유지해 두면 다음 영상부터 자동으로 들어가요.")}${PLAN.ads?" "+tr("Pro는 광고도 없어요."):""}</p>
+    ${shopBody()}
     <button class="btn" type="button" id="proClose">${tr("닫기")}</button>
   </div></div>`;
 }
@@ -1260,11 +1394,10 @@ function renderMain(){
   app.innerHTML=`
   <header><div class="wrap hrow">
     <div class="logo">Shot<span>Craft</span></div>
-    <div class="who">${name?`<span class="uname">${esc(name)}</span>`:""}${proBadge?`<span class="pill pro">Pro</span>`:S.user.guest?`<span class="pill">${tr("게스트")}</span>`:PLAN.proSale?`<span class="pill">${tr("일반")}</span>`:""}
+    <div class="who">${name?`<span class="uname">${esc(name)}</span>`:""}${proBadge?`<button class="pill pro" id="proInfo" type="button">Pro</button>`:S.user.guest?`<span class="pill">${tr("게스트")}</span>`:""}${PLAN.proSale&&!isPro()?`<button class="probtn" id="getPro" type="button">${tr("Pro 받기")}</button>`:""}
       <select id="langSel" aria-label="${tr("언어")}">${LANGS.map(l=>`<option value="${l.id}"${l.id===LANG?" selected":""}>${l.label}</option>`).join("")}</select>
       <button class="linkbtn" id="logoutBtn">${tr("나가기")}</button></div>
   </div></header>
-  ${AdBarBanner()}
   <main class="wrap"><div class="layout"><div class="col">
     <nav class="steps" aria-label="steps">${STEPS.map((s,i)=>`<button class="chip${i===S.step?" on":""}${stepDone(i)?" done":""}" data-step="${i}"><span class="n">${i+1}</span>${stepText(i)[0]}</button>`).join("")}</nav>
     <section class="panel">
@@ -1288,7 +1421,6 @@ function renderMain(){
   </aside>
   </div></main>
   ${S.user.google?`<div class="wrap acct"><span>${esc(S.user.email||S.user.name)}</span><button class="linkbtn" id="deleteAcct">${tr("계정 삭제")}</button></div>`:""}
-  ${showAds()?`<div class="wrap adfoot">${AdBottomBanner()}</div>`:""}
   ${footHtml()}
   ${modalHtml()}
 `;
@@ -1314,8 +1446,11 @@ function bind(){
   on("copyFinal",copyFinal);
   on("keepBtn",()=>{toggleKeep();render();});
   on("clearKeep",()=>{KEEP=[];saveKeep();render();toast(tr("유지를 모두 풀었어요"));});
-  on("adClose",()=>{if(S.modal&&S.modal.left<=0&&S.modal.n<2){startAd(2);return;}if(S.modal&&S.modal.left<=0){const t=buildPrompt();S.modal=null;render();if(t)copyText(t);}});
   on("proClose",()=>{S.modal=null;render();});
+  on("getPro",openShop);on("proInfo",openShop);
+  on("shopLogin",()=>{S.modal=null;logout();});
+  on("shopRestore",async()=>{if(!S.modal||S.modal.busy)return;S.modal.busy=true;render();await restorePurchases(false);if(S.modal){S.modal.busy=false;render();}});
+  app.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buy(b.dataset.buy));
   on("resetBtn",()=>{resetAll();render();scrollTo(0,0);});
   bindFoot();
   on("logoutBtn",logout);
@@ -1331,8 +1466,9 @@ function bind(){
     if(lt){lt.innerHTML=pv||tr("항목을 고르면 여기에 프롬프트가 바로 만들어져요.");lt.classList.toggle("empty",!pv);}};
 }
 
-function render(){if(S.user){renderMain();saveWork();}else renderLogin();}
+function render(){if(S.user){renderMain();saveWork();}else renderLogin();syncAds();}
 document.documentElement.lang=LANG;
+loadEnt();
 if(S.user&&!loadWork())applyKept();
 render();
 if(CLOUD.on)cloudInit().then(()=>{
