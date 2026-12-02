@@ -1,6 +1,6 @@
 # ShotCraft Google 로그인 켜기 (Firebase 설정, 약 10분)
 
-대표님 Google 계정으로 한 번만 하면 돼요. 사용자가 적을 때는 무료(Spark 요금제)라 카드 등록이 필요 없어요.
+대표님 Google 계정으로 한 번만 하면 돼요. 로그인·저장만 쓰면 무료(Spark)지만, 결제 확인 서버(functions)를 쓰려면 Blaze(쓴 만큼 내기) 요금제로 바꿔야 해요. 사용자가 적으면 실제 청구는 거의 0원이에요.
 설정 전에는 앱이 게스트 모드로만 동작하고, 첫 화면의 'Google로 시작하기' 버튼이 회색으로 꺼져 있어요.
 
 ## 1. 프로젝트 만들기
@@ -25,18 +25,29 @@
 1. 왼쪽 메뉴 **빌드 › Firestore Database** › **데이터베이스 만들기**.
 2. 위치는 **asia-northeast3 (서울)** 을 고르고, **프로덕션 모드**로 시작해요.
 3. 만들어지면 **규칙** 탭을 열고, 안의 글을 모두 지운 뒤 아래를 붙여 넣고 **게시**를 눌러요.
-   (각 사람은 자기 데이터만 읽고 쓸 수 있게 막는 규칙이에요)
+   (각 사람은 자기 데이터만 읽고 쓸 수 있고, Pro 기록은 결제 서버만 쓸 수 있게 막는 규칙이에요)
 
 ```
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // each person's work and kept words: only they can read and change it
     match /users/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    // what they paid for: they can read it, only the purchase server can write it
+    match /entitlements/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if false;
+    }
+    // purchase records: server only
+    match /purchases/{id} {
+      allow read, write: if false;
     }
   }
 }
 ```
+(저장소의 `firestore.rules` 와 같은 내용이에요. 결제 기록은 서버만 쓸 수 있게 막혀 있어요.)
 
 ## 5. 구성값을 앱에 넣기
 둘 중 편한 방법으로 하세요.
