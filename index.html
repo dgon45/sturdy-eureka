@@ -188,6 +188,34 @@ main{padding-block:16px 40px;display:grid;gap:16px}
 .who{flex-wrap:wrap;justify-content:flex-end;min-width:0}
 @media (max-width:440px){.who .uname{display:none}.hrow .logo{font-size:21px}}
 #langSel{font:inherit;font-size:12.5px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.mbtn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 6px;font-size:14px;font-weight:600;color:var(--muted)}
+.mbtn.on{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.castbox{border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:4px}
+.castitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:stretch;min-width:0}
+.castitem small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.castdel{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 10px;color:var(--muted)}
+.castadd{display:grid;gap:6px;margin-top:8px}
+.castadd input{width:100%}
+.castadd .refchk input{width:auto;flex:none;margin-top:2px}
+.refchk{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:10px}
+.castbtns{display:grid;gap:4px}
+.castbtns button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 10px;color:var(--muted);min-height:36px}
+.cbadge{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:4px;color:var(--muted);font-weight:500}
+.sizes{display:flex;flex-wrap:wrap;gap:4px}
+.sizes button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 10px;font-size:13px;color:var(--fg)}
+.sizes button.on{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.trrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}
+.trbtn{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 10px;font-size:12.5px;color:var(--fg);white-space:nowrap}
+.reforder{font-size:13px;background:var(--bg);border:1px dashed var(--accent);border-radius:10px;padding:8px 10px;margin-top:8px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.who label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.who select{width:100%;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:14px}
+.cand{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px}
+.cand pre{max-height:340px;overflow:auto}
+.candrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+.candrow select{padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:14px;min-width:0}
+.ai-ic .ltr{display:inline-flex;width:16px;height:16px;border-radius:4px;background:var(--fg);color:var(--bg);font-size:10px;font-weight:700;align-items:center;justify-content:center}
 .field.custom{border-top:1px dashed var(--line);padding-top:12px}
 </style>
 
@@ -303,18 +331,26 @@ const TONES=[
 
 // ============ ACTIONS / PLACES / LIGHT / STYLE ============
 const ACTIONS=[
-  {id:"ac_walk",label:"🚶 천천히 걸어감",en:"walking slowly toward the camera"},
-  {id:"ac_run",label:"🏃 전력 질주",en:"sprinting at full speed"},
-  {id:"ac_fight",label:"⚔️ 격렬한 전투",en:"locked in an intense fight"},
-  {id:"ac_look",label:"👀 먼 곳을 응시",en:"staring into the distance"},
-  {id:"ac_turn",label:"↩️ 뒤돌아봄",en:"turning around to look back"},
-  {id:"ac_dance",label:"💃 춤을 춤",en:"dancing energetically"},
-  {id:"ac_fly",label:"🪽 하늘을 남",en:"flying through the air"},
-  {id:"ac_talk",label:"💬 대화 중",en:"in a tense conversation"},
-  {id:"ac_cry",label:"😢 눈물을 흘림",en:"with tears running down the face"},
-  {id:"ac_laugh",label:"😂 크게 웃음",en:"bursting into laughter"},
-  {id:"ac_hide",label:"🫣 숨어서 지켜봄",en:"hiding and watching"},
-  {id:"ac_explode",label:"💥 폭발에서 탈출",en:"escaping a huge explosion"},
+  {id:"ac_walk",label:"🚶 천천히 걸어감",en:"walking slowly toward the camera",to:"walking slowly toward {t}"},
+  {id:"ac_run",label:"🏃 전력 질주",en:"sprinting at full speed",to:"running toward {t}"},
+  {id:"ac_fight",label:"⚔️ 격렬한 전투",en:"locked in an intense fight",to:"locked in an intense fight with {t}"},
+  {id:"ac_look",label:"👀 먼 곳을 응시",en:"staring into the distance",to:"staring at {t}"},
+  {id:"ac_turn",label:"↩️ 뒤돌아봄",en:"turning around to look back",to:"turning around to look back at {t}"},
+  {id:"ac_dance",label:"💃 춤을 춤",en:"dancing energetically",to:"dancing with {t}"},
+  {id:"ac_fly",label:"🪽 하늘을 남",en:"flying through the air",to:"flying toward {t}"},
+  {id:"ac_talk",label:"💬 대화 중",en:"in a tense conversation",to:"in a tense conversation with {t}"},
+  {id:"ac_cry",label:"😢 눈물을 흘림",en:"with tears running down the face",to:"crying over {t}"},
+  {id:"ac_laugh",label:"😂 크게 웃음",en:"bursting into laughter",to:"laughing at {t}"},
+  {id:"ac_hide",label:"🫣 숨어서 지켜봄",en:"hiding and watching",to:"hiding and watching {t}"},
+  {id:"ac_explode",label:"💥 폭발에서 탈출",en:"escaping a huge explosion",to:"escaping a huge explosion with {t}"},
+  {id:"ac_fix",label:"🔧 고침 · 손봄",en:"carefully repairing something with small tools",to:"carefully repairing {t} with small tools"},
+  {id:"ac_open",label:"📦 열어 봄",en:"opening something and looking inside",to:"opening {t} and looking inside"},
+  {id:"ac_pick",label:"🫳 주워 듦",en:"picking something up from the ground",to:"picking up {t} from the ground"},
+  {id:"ac_hold",label:"🤲 두 손으로 듦",en:"holding something carefully in both hands",to:"holding {t} carefully in both hands"},
+  {id:"ac_sit",label:"🪑 가만히 앉아 있음",en:"sitting still",to:"sitting still next to {t}"},
+  {id:"ac_give",label:"🤝 건네줌",en:"handing something over",to:"handing {t} over"},
+  {id:"ac_hug",label:"🫂 안아 줌",en:"hugging someone tightly",to:"hugging {t} tightly"},
+  {id:"ac_point",label:"👉 가리킴",en:"pointing at something",to:"pointing at {t}"},
 ];
 const PLACES=[
   {id:"p_desert",label:"🏜️ 사막",en:"in a vast desert"},
@@ -329,6 +365,12 @@ const PLACES=[
   {id:"p_ruins",label:"🏚️ 폐허",en:"in post-apocalyptic ruins"},
   {id:"p_snow",label:"🏔️ 설산",en:"on a snowy mountain peak"},
   {id:"p_room",label:"🛋️ 실내 방",en:"in a dim interior room"},
+  {id:"p_workshop",label:"🛠️ 작업실 · 작업대",en:"in a cluttered workshop at a wooden workbench covered with tools and small parts"},
+  {id:"p_lab",label:"🧪 실험실",en:"in a bright laboratory"},
+  {id:"p_kitchen",label:"🍳 부엌",en:"in a cozy home kitchen"},
+  {id:"p_cafe",label:"☕ 카페",en:"in a quiet cafe"},
+  {id:"p_class",label:"🏫 교실",en:"in a school classroom"},
+  {id:"p_studio",label:"⬜ 빈 배경 (스튜디오)",en:"on a plain seamless studio background"},
 ];
 const LIGHTS=[
   {id:"l_gold",label:"🌅 골든아워",en:"golden hour sunlight"},
@@ -377,6 +419,9 @@ const STYLES=[
   {id:"st_clay",label:"🧱 클레이 애니",en:"claymation stop-motion"},
   {id:"st_water",label:"🖌️ 수채화",en:"watercolor painting style"},
   {id:"st_found",label:"📹 실제 찍은 듯 (파운드 푸티지)",en:"found footage, shaky amateur camcorder"},
+  {id:"st_ink",label:"✒️ 만화 잉크 선",en:"hand-drawn comic illustration, thick black ink lines, hatching shadows, flat colors"},
+  {id:"st_webtoon",label:"📱 웹툰",en:"Korean webtoon style, clean line art, soft cel shading"},
+  {id:"st_sheet",label:"📐 콘셉트 시트 (물건 하나)",en:"concept design sheet, exactly one single object centered, plain light gray background"},
 ];
 const FILMS=[
   {id:"fm_portra",label:"🌼 Kodak Portra 400",en:"shot on Kodak Portra 400 film, soft warm skin tones"},
@@ -578,12 +623,35 @@ const AI_TOOLS=[
   {name:"Pika",by:"Pika Labs",url:"https://pika.art/"},
 ];
 
+// image mode points to picture makers instead of video makers
+const IMG_TOOLS=[
+  {name:"ChatGPT",by:"OpenAI GPT Image",url:"https://chatgpt.com/",ic:"G"},
+  {name:"Gemini",by:"Google Nano Banana",url:"https://gemini.google.com/",icon:"Veo"},
+  {name:"Midjourney",by:"Midjourney",url:"https://www.midjourney.com/imagine",ic:"M"},
+  {name:"Ideogram",by:"Ideogram",url:"https://ideogram.ai/",ic:"I"},
+  {name:"Leonardo",by:"Leonardo.Ai",url:"https://app.leonardo.ai/",ic:"L"},
+  {name:"Firefly",by:"Adobe",url:"https://firefly.adobe.com/",ic:"F"},
+];
+const aiList=()=>S.v.mode==="image"?IMG_TOOLS:AI_TOOLS;
+const aiIcon=a=>AI_ICONS[a.icon||a.name]||`<span class="ltr">${a.ic||a.name[0]}</span>`;
+// how big a saved character or object is next to an adult person
+const SIZES=[
+  {id:"palm",label:"✋ 손바닥만",en:"tiny, palm-sized, small enough to sit in an adult's open hand"},
+  {id:"knee",label:"🦵 무릎 높이",en:"small, only knee-high next to an adult"},
+  {id:"human",label:"🧍 사람만",en:"about the same height as an adult person"},
+  {id:"big",label:"🏔️ 사람보다 큼",en:"huge, several times taller than an adult person"},
+];
+
 // ============ LANGUAGE ============
 // screen text follows the chosen language; the copied prompt is always English
 const LANGS=[{id:"ko",label:"한국어"},{id:"en",label:"English"},{id:"es",label:"Español"}];
 
 // Spanish names for every option (Korean lives in .label, English in .en)
 const ES={
+  ac_fix:"Repara",ac_open:"Abre y mira dentro",ac_pick:"Lo recoge",ac_hold:"Lo sostiene con las dos manos",ac_sit:"Sentado quieto",ac_give:"Lo entrega",ac_hug:"Abraza",ac_point:"Señala",
+  st_ink:"Tinta de cómic",st_webtoon:"Webtoon",st_sheet:"Hoja de concepto (un objeto)",
+  p_workshop:"Taller · banco de trabajo",p_lab:"Laboratorio",p_kitchen:"Cocina",p_cafe:"Cafetería",p_class:"Aula",p_studio:"Fondo de estudio liso",
+  palm:"Del tamaño de una mano",knee:"A la altura de la rodilla",human:"Tamaño de una persona",big:"Más grande que una persona",
   western:"Viejo Oeste",scifi:"Ciencia ficción",fantasy:"Fantasía",modern:"Ciudad moderna",horror:"Terror",anime:"Anime",history:"Histórico",nature:"Naturaleza",romance:"Romance",action:"Acción",dystopia:"Distopía",mystery:"Misterio",sports:"Deportes",war:"Guerra",musical:"Musical",comedy:"Comedia",superhero:"Superhéroes",cyber:"Cyberpunk",idol:"K-pop",crime:"Thriller criminal",
   w1:"Vaquero",w2:"Sheriff",w3:"Forajido",w4:"Guerrero nativo",w5:"Bailarina de salón",w6:"Caballo",w7:"Manada de ganado",w8:"Locomotora de vapor",w9:"Cazarrecompensas",w10:"Jugador",w11:"Buscador de oro",w12:"Cactus",
   s1:"Astronauta",s2:"Alienígena",s3:"Robot",s4:"Nave espacial",s5:"Cíborg",s6:"Planeta",s7:"Ser de IA",s8:"Traje mecánico",s9:"Agujero de gusano",s10:"Holograma",s11:"Nebulosa",s12:"Máquina del tiempo",
@@ -628,6 +696,10 @@ const ES={
 };
 // English display names where the prompt phrase is too long to read as a label
 const EN={
+  ac_fix:"Repairing",ac_open:"Opening and looking inside",ac_pick:"Picking up",ac_hold:"Holding in both hands",ac_sit:"Sitting still",ac_give:"Handing over",ac_hug:"Hugging",ac_point:"Pointing",
+  st_ink:"Comic ink lines",st_webtoon:"Webtoon",st_sheet:"Concept sheet (one object)",
+  p_workshop:"Workshop · workbench",p_lab:"Laboratory",p_kitchen:"Kitchen",p_cafe:"Cafe",p_class:"Classroom",p_studio:"Plain studio background",
+  palm:"Palm-sized",knee:"Knee-high",human:"Person-sized",big:"Bigger than a person",
   sh_wide:"Wide shot",sh_full:"Full body",sh_med:"Medium · waist up",sh_close:"Close-up · face",sh_ecu:"Extreme close-up · eyes",
   mv_static:"Static",mv_in:"Slow move in",mv_out:"Slowly pull away",mv_up:"Bottom to top",mv_down:"Top to bottom",mv_lr:"Left → right",mv_rl:"Right → left",mv_diag:"Diagonal",mv_follow:"Follow",mv_followout:"Follow and pull back",mv_crane:"Rise and pull away",mv_orbit:"Full orbit",mv_top:"Bird's-eye view",mv_zoom:"Fast zoom in",mv_hand:"Handheld",
   an_eye:"Eye level",an_low:"Low angle",an_high:"High angle",an_pov:"First person",an_dutch:"Tilted (dutch)",
@@ -646,6 +718,34 @@ const EN={
 
 // screen text: Korean is the key, English and Spanish are the translations
 const UI={
+  "✍️ 직접 쓰기 · 이 단계에 넣고 싶은 말 (한국어로 쓰면 🌐 영어로 를 눌러요)":["✍️ Write your own · anything to add in this step","✍️ Escribe tú · lo que quieras añadir (si escribes en coreano, pulsa 🌐 inglés)"],
+  "한국어를 영어로 바꿔요":["Turn Korean into English","Pasa el coreano a inglés"],"영어로":["English","inglés"],
+  "AI에 그림을 이 순서로 넣어 주세요":["Attach pictures to the AI in this order","Adjunta las imágenes a la IA en este orden"],"번":["",""],
+  "고치기":["Edit","Editar"],"✎ 고치는 중":["✎ Editing","✎ Editando"],"➕ 새로 저장":["➕ Save a new one","➕ Guardar nuevo"],
+  "생김새 설명 (예: a small round robot)":["Description of the look (e.g. a small round robot)","Descripción del aspecto (ej. a small round robot)"],
+  "크기 (사람과 견주어)":["Size (next to a person)","Tamaño (junto a una persona)"],
+  "이 인물의 기준 그림이 있어요 (그림 번호가 붙어요)":["I have a reference picture of this one (it gets a number)","Tengo una imagen de referencia (recibe un número)"],
+  "고친 것 저장":["Save changes","Guardar cambios"],"취소":["Cancel","Cancelar"],
+  "그림체도 기준 그림대로 (그림체를 따라 그리라는 문장을 넣어요)":["Copy the drawing style of the reference pictures too","Copiar también el estilo de dibujo de las referencias"],
+  "— 안 정함 —":["— not set —","— sin elegir —"],"누가":["Who","Quién"],"누구 · 무엇에게":["To whom · what","A quién · qué"],
+  "2단계에서 주인공이나 내 인물을 고르면 여기서 '누가 → 누구에게'를 정할 수 있어요.":["Pick a subject or one of your characters in step 2 to set who does what to whom here.","Elige un protagonista o tu personaje en el paso 2 para decidir aquí quién hace qué a quién."],
+  "어느 부분 · 무엇을 (예: back hatch = 등 뚜껑)":["Which part · what (e.g. back hatch)","Qué parte · qué (ej. back hatch)"],
+  "🎲 후보 여러 개 만들기":["🎲 Make several options","🎲 Crear varias opciones"],"후보 여러 개 만들기":["Make several options","Crear varias opciones"],
+  "한 가지만 바꿔 가며 프롬프트를 한 번에 여러 개 만들어요.":["Changes one thing and makes several prompts at once.","Cambia una sola cosa y crea varios prompts a la vez."],
+  "바꿀 것":["What to change","Qué cambiar"],"개수":["How many","Cuántos"],"개":["",""],"만들기":["Make","Crear"],"후보 모두 복사":["Copy all options","Copiar todas"],
+  "후보 {n}개를 복사했어요":["Copied {n} options","{n} opciones copiadas"],"장소":["Place","Lugar"],"행동":["Action","Acción"],"표정":["Expression","Expresión"],
+  "먼저 칸에 글을 적어 주세요":["Type something in the box first","Escribe algo primero"],"이미 영어예요":["It is already in English","Ya está en inglés"],
+  "영어로 바꾸는 중…":["Translating…","Traduciendo…"],"영어로 바꿨어요":["Changed to English","Pasado a inglés"],
+  "번역 창을 열었어요. 영어 문장을 복사해서 이 칸에 붙여 넣어 주세요":["Opened a translator. Copy the English and paste it into the box","Se abrió un traductor. Copia el inglés y pégalo en la casilla"],
+  "빠졌어요: {n}":["Removed: {n}","Quitado: {n}"],"「{n}」을(를) 지울까요?":["Delete “{n}”?","¿Borrar “{n}”?"],"지웠어요":["Deleted","Borrado"],
+  "저장했어요 · 생김새가 한국어면 🌐 영어로 를 눌러 바꾸면 더 잘 나와요":["Saved","Guardado"],
+  "크기 그대로":["true to scale","a escala"],"기준 그림 그림체":["reference drawing style","estilo de la referencia"],
+  "🎬 영상":["🎬 Video","🎬 Video"],"🖼️ 이미지":["🖼️ Image","🖼️ Imagen"],"이미지":["image","imagen"],"만들 것":["What to make","Qué crear"],
+  "내 인물 · 내 물건":["My characters · objects","Mis personajes · objetos"],"한 번 저장하면 다음부터 눌러서 넣어요":["Save once, then tap to add","Guarda una vez y añade con un toque"],
+  "이름 (예: 덤)":["Name (e.g. Dum)","Nombre (ej. Dum)"],"생김새 설명 (영어 권장)":["Description of the look (English works best)","Descripción del aspecto (mejor en inglés)"],
+  "저장":["Save","Guardar"],"지우기":["Delete","Borrar"],"저장했어요":["Saved","Guardado"],"이름과 생김새 설명을 모두 적어 주세요":["Enter both a name and a description","Escribe el nombre y la descripción"],
+  "기준 그림 그대로":["same as reference image","igual que la imagen de referencia"],
+  "기준 그림을 같이 넣을 거예요 (같은 인물로 그리라는 문장을 넣어요)":["I will attach a reference image (adds a line to keep the same character)","Adjuntaré una imagen de referencia (añade una frase para mantener el personaje)"],
   "렌즈 · 초점":["Lens · focus", "Lente · foco"],
   "1~2개만 고르는 게 좋아요":["Best to pick 1 or 2", "Mejor elige 1 o 2"],
   "구도":["Composition", "Composición"],
@@ -810,9 +910,35 @@ const LISTS={genre:GENRES,face:FACES,gaze:GAZES,tone:TONES,action:ACTIONS,place:
 QUALITY.forEach(q=>LISTS[q.key]=q.list);
 
 // ============ STATE ============
-const freshV=()=>({genre:null,subject:[],lens:[],comp:[],ratio:"16:9",dur:"8",...Object.fromEntries(QUALITY.map(q=>[q.key,[]]))});
-const S={user:null,step:0,v:freshV(),custom:{},pick:null,modal:null,ent:null};
+const freshV=()=>({mode:"video",cast:[],ref:false,who:null,target:null,actDetail:"",genre:null,subject:[],lens:[],comp:[],ratio:"16:9",dur:"8",...Object.fromEntries(QUALITY.map(q=>[q.key,[]]))});
+const S={user:null,step:0,v:freshV(),custom:{},pick:null,modal:null,ent:null,castEdit:null,castForm:null,cand:null};
 let KEEP=[],LANG="ko";
+// image mode hides what a still picture cannot use; CAST = the user's own saved characters and objects
+let CAST=[];
+const IMG_HIDE=["tone","move","dur","q_motion","q_sound","q_edit"];
+const vis=k=>!(S.v.mode==="image"&&IMG_HIDE.includes(k));
+const gsOf=st=>{const g=st.groups();return g?g.filter(x=>vis(x.key)):g;};
+const REF_TEXT="keep exactly the same character design, proportions and drawing style as the attached reference image";
+const REF_STYLE="match the drawing style of the attached reference images";
+// saved characters picked for this prompt, and the number each reference picture gets (1, 2, ...)
+const castSel=()=>CAST.filter(c=>S.v.cast.includes(c.id));
+const refNo=c=>{const i=castSel().filter(x=>x.ref).indexOf(c);return i<0?0:i+1;};
+const latin=s=>/^[\x20-\x7E]+$/.test(s||"");
+const withThe=e=>/^(a|an|the|two|three|\d+)\s/i.test(e)?e.replace(/^(a|an)\s/i,"the "):"the "+e;
+// short English name used inside the action sentence
+const castShort=c=>{const n=refNo(c);if(n)return "the subject from reference image "+n;if(latin(c.name))return c.name;return withThe(c.en.split(/[,.;]/)[0].trim());};
+function castText(c){
+  const n=refNo(c),sz=find(SIZES,c.size),nm=latin(c.name)&&!c.en.toLowerCase().includes(c.name.toLowerCase())?c.name+", ":"";
+  let t=n?`the subject from reference image ${n} (${nm}${c.en}), drawn exactly like reference image ${n} with the same design, proportions and colors`:nm+c.en;
+  if(sz)t+=", "+sz.en;
+  return t;
+}
+// who can do the action, and to whom: picked saved characters and picked 주인공
+function whoOpts(){
+  const subs=(SUBJECTS[S.v.genre]||[]).filter(x=>S.v.subject.includes(x.id));
+  return [...castSel().map(c=>({id:"cast:"+c.id,name:"🧩 "+c.name,en:castShort(c)})),...subs.map(o=>({id:"subject:"+o.id,name:oname(o),en:withThe(o.en)}))];
+}
+const hasHangul=t=>/[\u3131-\uD79D]/.test(t||"");
 // each user on this device gets their own kept words and work in progress
 const uid=u=>u.guest?"guest":u.google?"g:"+u.uid:"u:"+u.name.normalize("NFC").toLowerCase();
 const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v;}catch(e){return d;}};
@@ -822,6 +948,8 @@ try{const l=localStorage.getItem("pc_lang");if(LANGS.some(x=>x.id===l))LANG=l;}c
 // older versions kept one shared list for the whole device: hand it to whoever is signed in
 try{const old=lsGet("pc_keep",null);if(Array.isArray(old)){if(S.user&&!localStorage.getItem("pc_keep:"+uid(S.user)))lsSet("pc_keep:"+uid(S.user),old);localStorage.removeItem("pc_keep");}}catch(e){}
 const loadKeep=()=>{const k=S.user?lsGet("pc_keep:"+uid(S.user),[]):[];KEEP=Array.isArray(k)?k:[];};
+const loadCast=()=>{const c=S.user?lsGet("pc_cast:"+uid(S.user),[]):[];CAST=Array.isArray(c)?c:[];};
+const saveCast=()=>{if(S.user){lsSet("pc_cast:"+uid(S.user),CAST);cloudDirty();}};
 const saveKeep=()=>{if(S.user){lsSet("pc_keep:"+uid(S.user),KEEP);cloudDirty();}};
 // what this Google account paid for, as the purchase server last reported it (entitlements/{uid})
 // {lifetime:true} or {subExpiry:<ms>, subItem, subState}; a copy is kept for offline use
@@ -844,7 +972,7 @@ function loadWork(){
   saveWork.last=undefined;
   return true;
 }
-loadKeep();
+loadKeep();loadCast();
 // Pro sale and ads are switched on in shop-config.js. The sale needs Google sign-in (Firebase),
 // because the purchase server confirms each Google Play purchase and stores it per Google account.
 const SHOP=window.SHOTCRAFT_SHOP||{},ADS=window.SHOTCRAFT_ADS||{};
@@ -854,7 +982,7 @@ const PLAN={
 };
 const PACKAGE_ID="io.github.dgon45.shotcraft";
 const PLAY_URL="https://play.google.com/store/apps/details?id="+PACKAGE_ID;
-const APP_VERSION="1.1.0";
+const APP_VERSION="1.2.0";
 const SHARE_URL="https://dgon45.github.io/sturdy-eureka/";
 const CONTACT_EMAIL="dgon45@nate.com";
 const isPro=()=>!PLAN.proSale||entOn(S.ent);
@@ -898,7 +1026,7 @@ function applyKept(){
   if(!S.v.genre&&S.v.subject.length){const g=Object.keys(SUBJECTS).find(k=>SUBJECTS[k].some(x=>x.id===S.v.subject[0]));if(g)S.v.genre=g;}
   if(S.v.genre)S.v.subject=S.v.subject.filter(id=>(SUBJECTS[S.v.genre]||[]).some(x=>x.id===id));
 }
-function resetAll(){S.v=freshV();S.custom={};S.pick=null;S.step=0;applyKept();}
+function resetAll(){const m=S.v.mode;S.v=freshV();S.v.mode=m;S.custom={};S.pick=null;S.step=0;applyKept();}
 
 // ============ PROMPT ============
 // segments: one per chosen word so each can be picked and kept.
@@ -909,20 +1037,42 @@ function segments(){
   const one=g=>{const o=find(LISTS[g],S.v[g]);if(o)opt(g,o);};
   const cust=i=>{const c=(S.custom[i]||"").trim();if(c)out.push({key:"c"+i+":"+c,text:c,view:c});};
   const many=g=>LISTS[g].filter(o=>S.v[g].includes(o.id)).forEach(o=>opt(g,o));
-  ["shot","move","angle"].forEach(one);many("lens");many("comp");cust(5);
+  const refs=castSel().filter(c=>c.ref);
+  if(S.v.ref)out.push({key:"ref:1",text:refs.length?REF_STYLE:REF_TEXT,view:tr(refs.length?"기준 그림 그림체":"기준 그림 그대로")});
+  ["shot","move","angle"].filter(vis).forEach(one);many("lens");many("comp");cust(5);
+  castSel().forEach(c=>{const n=refNo(c),sz=find(SIZES,c.size);out.push({key:"cast:"+c.id,text:castText(c),view:(n?n+"번 그림 = ":"")+c.name+(sz?" ("+plain(sz)+")":"")});});
+  if(castSel().some(c=>c.size&&c.size!=="human"))out.push({key:"scale:1",text:"keep every size exactly as described, true to scale",view:tr("크기 그대로")});
   (SUBJECTS[S.v.genre]||[]).filter(x=>S.v.subject.includes(x.id)).forEach(o=>opt("subject",o));cust(1);
-  ["face","gaze","tone"].forEach(one);cust(2);
-  one("action");cust(3);
+  ["face","gaze","tone"].filter(vis).forEach(one);cust(2);
+  actionSeg(out);cust(3);
   one("place");cust(4);
   const gn=find(GENRES,S.v.genre);if(gn)out.push({key:"genre:"+gn.id,text:gn.en+" setting",view:plain(gn)});cust(0);
   one("light");one("lset");cust(6);
   one("style");one("film");cust(7);
-  QUALITY.forEach(q=>q.list.filter(o=>S.v[q.key].includes(o.id)).forEach(o=>{
+  QUALITY.filter(q=>vis(q.key)).forEach(q=>q.list.filter(o=>S.v[q.key].includes(o.id)).forEach(o=>{
     (q.avoid?avoid:out).push({key:q.key+":"+o.id,text:o.en,view:plain(o)});
   }));cust(8);
+  if(S.v.mode==="image")return {out,avoid,fmt:S.step>=7?{key:"fmt:"+S.v.ratio+"|"+S.v.dur,text:S.v.ratio+" aspect ratio, single still image",view:plain(find(RATIOS,S.v.ratio))+" · "+tr("이미지")}:null};
   const fmt=S.step>=7?{key:"fmt:"+S.v.ratio+"|"+S.v.dur,text:`--ar ${S.v.ratio} --duration ${S.v.dur}s`,
     view:plain(find(RATIOS,S.v.ratio))+" · "+plain(find(DURATIONS,S.v.dur))}:null;
   return {out,avoid,fmt};
+}
+// action with who does it, to whom, and which part: "the old engineer opening the back hatch of Dum and looking inside"
+const pn=x=>x.name.replace(/^[^\p{L}\p{N}]+\s/u,"");
+function actionSeg(out){
+  const act=find(ACTIONS,S.v.action),wo=whoOpts();
+  const who=wo.find(x=>x.id===S.v.who),tg=wo.find(x=>x.id===S.v.target&&x.id!==S.v.who);
+  const det=(S.v.actDetail||"").trim();
+  let tt=tg?tg.en:"";
+  if(det)tt=tt?`the ${det} of ${tt}`:det;
+  if(!act){
+    if(who||tt)out.push({key:"act:free",text:[who&&who.en,tt].filter(Boolean).join(", "),view:[who&&pn(who),tg&&pn(tg),det].filter(Boolean).join(" → ")});
+    return;
+  }
+  let a=tt?(act.to?act.to.replace("{t}",tt):act.en+", with "+tt):act.en;
+  if(who)a=who.en+" "+a;
+  const v=[who&&pn(who),(tg||det)&&[tg&&pn(tg),det].filter(Boolean).join(" · "),plain(act)].filter(Boolean).join(" → ");
+  out.push({key:"action:"+act.id,text:a,view:v});
 }
 // the English prompt that gets copied
 function buildPrompt(){
@@ -1208,7 +1358,7 @@ function renderLogin(){
 function saveUser(){try{localStorage.setItem("pc_user",JSON.stringify(S.user));}catch(e){}}
 function login(u){
   delete u.pro;
-  S.user=u;saveUser();loadKeep();loadEnt();
+  S.user=u;saveUser();loadKeep();loadCast();loadEnt();
   if(!loadWork())resetAll();
   render();scrollTo(0,0);
 }
@@ -1219,7 +1369,7 @@ function logout(){
   else if(u)lsSet("pc_last",uid(u));
   clearLocalSession();render();
 }
-function clearLocalSession(){S.user=null;S.ent=null;KEEP=[];S.modal=null;try{localStorage.removeItem("pc_user");}catch(e){}S.v=freshV();S.custom={};S.step=0;S.pick=null;}
+function clearLocalSession(){S.user=null;S.ent=null;KEEP=[];CAST=[];S.modal=null;S.castEdit=null;S.castForm=null;S.cand=null;try{localStorage.removeItem("pc_user");}catch(e){}S.v=freshV();S.custom={};S.step=0;S.pick=null;}
 
 // ============ CLOUD: Google sign-in + sync (only when firebase-config.js is filled in) ============
 // users/{uid} = {keep, work, t}; t is the time of the last change, the newer copy wins
@@ -1250,7 +1400,7 @@ async function cloudPush(){
   const u=S.user;if(!signedIn(u))return;
   const k=uid(u);
   // JSON round trip drops undefined values, which Firestore refuses
-  const data=JSON.parse(JSON.stringify({keep:lsGet("pc_keep:"+k,[]),work:lsGet("pc_work:"+k,null),t:lsGet("pc_t:"+k,0)||Date.now()}));
+  const data=JSON.parse(JSON.stringify({keep:lsGet("pc_keep:"+k,[]),cast:lsGet("pc_cast:"+k,[]),work:lsGet("pc_work:"+k,null),t:lsGet("pc_t:"+k,0)||Date.now()}));
   try{await cloudDoc(u).set(data);}catch(e){}
 }
 // take the cloud copy when it is newer than this device's, otherwise upload ours
@@ -1264,9 +1414,10 @@ async function cloudPull(){
   if(PLAN.proSale)pullEnt(u);
   if(d&&(d.t||0)>localT){
     if(Array.isArray(d.keep))lsSet("pc_keep:"+k,d.keep);
+    if(Array.isArray(d.cast))lsSet("pc_cast:"+k,d.cast);
     if(d.work)lsSet("pc_work:"+k,d.work);
     lsSet("pc_t:"+k,d.t);
-    loadKeep();if(!loadWork())resetAll();
+    loadKeep();loadCast();if(!loadWork())resetAll();
     changed=true;
   }else if(!d||localT>(d.t||0)||"pro" in d)cloudPush();
   if(changed){render();toast(tr("동기화됨"));}
@@ -1299,8 +1450,9 @@ function finishGoogle(fu){
   const k=uid(u),prev=lsGet("pc_last",null);
   // first Google sign-in on this device: bring along what was made as guest (or under the old name login)
   if(prev&&prev!==k&&localStorage.getItem("pc_work:"+k)==null){
-    const w=lsGet("pc_work:"+prev,null),kp=lsGet("pc_keep:"+prev,null);
+    const w=lsGet("pc_work:"+prev,null),kp=lsGet("pc_keep:"+prev,null),cs=lsGet("pc_cast:"+prev,null);
     if(w)lsSet("pc_work:"+k,w);
+    if(Array.isArray(cs))lsSet("pc_cast:"+k,cs);
     if(Array.isArray(kp))lsSet("pc_keep:"+k,kp);
   }
   try{localStorage.removeItem("pc_last");}catch(e){}
@@ -1321,7 +1473,7 @@ async function deleteAccount(){
       else throw e;
     }
     const k=uid(u);
-    ["pc_work:","pc_keep:","pc_t:","pc_ent:"].forEach(x=>{try{localStorage.removeItem(x+k);}catch(e){}});
+    ["pc_work:","pc_keep:","pc_cast:","pc_t:","pc_ent:"].forEach(x=>{try{localStorage.removeItem(x+k);}catch(e){}});
     try{localStorage.removeItem("pc_ent:"+k);}catch(e){}
     clearLocalSession();render();toast(tr("계정을 삭제했어요"));
   }catch(e){toast(tr("계정 삭제에 실패했어요. 다시 로그인한 뒤 해 주세요."));}
@@ -1338,16 +1490,48 @@ function optGrid(gr){
 }
 function stepDone(i){
   const st=STEPS[i];if(st.final)return false;
-  const gs=st.groups();if(!gs)return false;
-  return gs.some(g=>!g.fixed&&(Array.isArray(S.v[g.key])?S.v[g.key].length:S.v[g.key]))||!!(S.custom[i]||"").trim();
+  const gs=gsOf(st);if(!gs)return i===1&&S.v.cast.length>0;
+  return (i===1&&S.v.cast.length>0)||gs.some(g=>!g.fixed&&(Array.isArray(S.v[g.key])?S.v[g.key].length:S.v[g.key]))||!!(S.custom[i]||"").trim();
 }
 function stepBody(){
   const st=STEPS[S.step];
   if(st.final)return finalBody();
-  const gs=st.groups();
-  const box=`<div class="field custom"><label for="cust${S.step}">${tr("✍️ 직접 쓰기 · 이 단계에 넣고 싶은 말 (영어 권장)")}</label><input type="text" id="cust${S.step}" data-cust="${S.step}" value="${esc(S.custom[S.step]||"")}" placeholder="${esc(stepText(S.step)[2])}"></div>`;
-  if(!gs)return `<p class="hint">${tr("먼저 1단계에서 장르를 골라 주세요.")}</p>`+box;
-  return gs.map(g=>`<div class="group">${g.title?`<div class="group-h"><span class="label">${esc(tr(g.title))}</span>${g.note?`<span class="note">${esc(tr(g.note))}</span>`:""}</div>`:""}${optGrid(g)}</div>`).join("")+box;
+  const gs=gsOf(st),pre=S.step===1?castBody():S.step===3?whoBody():"";
+  const box=`<div class="field custom"><label for="cust${S.step}">${tr("✍️ 직접 쓰기 · 이 단계에 넣고 싶은 말 (한국어로 쓰면 🌐 영어로 를 눌러요)")}</label><div class="trrow"><input type="text" id="cust${S.step}" data-cust="${S.step}" value="${esc(S.custom[S.step]||"")}" placeholder="${esc(stepText(S.step)[2])}">${trBtn("cust"+S.step)}</div></div>`;
+  if(!gs)return pre+`<p class="hint">${tr("먼저 1단계에서 장르를 골라 주세요.")}</p>`+box;
+  return pre+gs.map(g=>`<div class="group">${g.title?`<div class="group-h"><span class="label">${esc(tr(g.title))}</span>${g.note?`<span class="note">${esc(tr(g.note))}</span>`:""}</div>`:""}${optGrid(g)}</div>`).join("")+box;
+}
+const trBtn=id=>`<button class="trbtn" type="button" data-tr="${id}" title="${tr("한국어를 영어로 바꿔요")}">🌐 ${tr("영어로")}</button>`;
+function refOrder(){
+  const r=castSel().filter(c=>c.ref);
+  return r.length?`<div class="reforder">📎 ${tr("AI에 그림을 이 순서로 넣어 주세요")}: ${r.map((c,i)=>`<b>${i+1}${tr("번")}</b> = ${esc(c.name)}`).join(", ")}</div>`:"";
+}
+function castBody(){
+  const items=CAST.map(c=>{const on=S.v.cast.includes(c.id),sz=find(SIZES,c.size),n=on?refNo(c):0;
+    return `<div class="castitem"><button class="opt${on?" on":""}" data-cast="${esc(c.id)}" aria-pressed="${on}"><span class="oname">🧩 ${esc(c.name)}${sz?`<span class="cbadge">${esc(plain(sz))}</span>`:""}${c.ref?`<span class="cbadge">📎${n?" "+n+tr("번"):""}</span>`:""}</span><small>${esc(c.en)}</small></button><div class="castbtns"><button data-castedit="${esc(c.id)}" aria-label="${tr("고치기")}">✎</button><button data-castdel="${esc(c.id)}" aria-label="${tr("지우기")}">✕</button></div></div>`;}).join("");
+  const f=S.castForm||{name:"",en:"",size:null,ref:false};
+  return `<div class="group castbox"><div class="group-h"><span class="label">${tr("내 인물 · 내 물건")}</span><span class="note">${tr("한 번 저장하면 다음부터 눌러서 넣어요")}</span></div>
+    ${items?`<div class="grid">${items}</div>`:""}
+    ${refOrder()}
+    <div class="castadd" id="castForm"><div class="label">${S.castEdit?tr("✎ 고치는 중"):tr("➕ 새로 저장")}</div>
+      <input type="text" id="castName" maxlength="30" placeholder="${tr("이름 (예: 덤)")}" value="${esc(f.name)}">
+      <div class="trrow"><input type="text" id="castEn" maxlength="400" placeholder="${tr("생김새 설명 (예: a small round robot)")}" value="${esc(f.en)}">${trBtn("castEn")}</div>
+      <div class="note">${tr("크기 (사람과 견주어)")}</div>
+      <div class="sizes">${SIZES.map(z=>`<button type="button" data-size="${z.id}" class="${f.size===z.id?"on":""}" aria-pressed="${f.size===z.id}">${esc(oname(z))}</button>`).join("")}</div>
+      <label class="refchk" style="margin-top:0"><input type="checkbox" id="castRef"${f.ref?" checked":""}> ${tr("이 인물의 기준 그림이 있어요 (그림 번호가 붙어요)")}</label>
+      <button class="btn primary" id="castSave" type="button">${S.castEdit?tr("고친 것 저장"):tr("저장")}</button>
+      ${S.castEdit?`<button class="btn" id="castCancel" type="button">${tr("취소")}</button>`:""}</div>
+    <label class="refchk"><input type="checkbox" id="refChk"${S.v.ref?" checked":""}> ${tr("그림체도 기준 그림대로 (그림체를 따라 그리라는 문장을 넣어요)")}</label></div>`;
+}
+function whoBody(){
+  const wo=whoOpts();
+  const sel=(id,label,val)=>`<label>${tr(label)}<select id="${id}"><option value="">${tr("— 안 정함 —")}</option>${wo.map(o=>`<option value="${esc(o.id)}"${val===o.id?" selected":""}>${esc(o.name)}</option>`).join("")}</select></label>`;
+  return `<div class="group castbox">
+    ${wo.length?`<div class="who">${sel("whoSel","누가",S.v.who)}${sel("tgtSel","누구 · 무엇에게",S.v.target)}</div>`
+      :`<p class="note">${tr("2단계에서 주인공이나 내 인물을 고르면 여기서 '누가 → 누구에게'를 정할 수 있어요.")}</p>`}
+    <label class="note" for="actDetail">${tr("어느 부분 · 무엇을 (예: back hatch = 등 뚜껑)")}</label>
+    <div class="trrow"><input type="text" id="actDetail" maxlength="120" value="${esc(S.v.actDetail||"")}" placeholder="back hatch">${trBtn("actDetail")}</div>
+  </div>`;
 }
 function segBtn(s){
   return `<button class="seg${isKept(s.key)?" kept":""}${S.pick===s.key?" pick":""}" data-seg="${esc(s.key)}" aria-pressed="${S.pick===s.key}">${esc(s.view)}</button>`;
@@ -1372,9 +1556,53 @@ function finalBody(){
     ${isPro()?`<div class="keepinfo"><span>${tr("유지 중 {n}개 · 처음부터 다시 만들어도 자동으로 들어가요",{n:KEEP.length})}</span>${KEEP.length?`<button class="linkbtn" id="clearKeep">${tr("유지 모두 해제")}</button>`:""}</div>`
       :`<div class="keepinfo"><span>${tr("유지 기능은 Pro 전용이에요.")}</span></div>`}
     ${LANG==="en"&&t?`<pre class="prompt final noselect">${esc(t)}</pre>`:""}
+    ${refOrder()}
     <button class="copy big" id="copyFinal" ${t?"":"disabled"}>${tr("최종 프롬프트 복사")}</button>
+    ${candBody(t)}
     ${enNote?`<div class="note">${enNote}</div>`:""}
     <button class="btn" id="resetBtn">${tr("처음부터 다시 만들기")}</button>`;
+}
+// several prompts at once: change one thing, keep the rest
+const CAND_KEYS=[["shot","화면 크기"],["angle","카메라 높이 · 각도"],["lens","렌즈 · 초점"],["comp","구도"],["light","빛 · 시간대"],["lset","조명 기법"],["style","화면 스타일"],["film","필름 · 카메라 룩"],["place","장소"],["action","행동"],["face","표정"]];
+function candBody(t){
+  if(!t)return "";
+  const c=S.cand||{key:"angle",n:4};
+  return `<div class="cand"><div class="label">🎲 ${tr("후보 여러 개 만들기")}</div>
+    <div class="note">${tr("한 가지만 바꿔 가며 프롬프트를 한 번에 여러 개 만들어요.")}</div>
+    <div class="candrow"><select id="candKey" aria-label="${tr("바꿀 것")}">${CAND_KEYS.filter(([k])=>vis(k)).map(([k,l])=>`<option value="${k}"${c.key===k?" selected":""}>${tr(l)}</option>`).join("")}</select>
+    <select id="candN" aria-label="${tr("개수")}">${[2,3,4,6,8,12].map(n=>`<option value="${n}"${c.n===n?" selected":""}>${n}${tr("개")}</option>`).join("")}</select>
+    <button class="btn primary" id="candGo" type="button">${tr("만들기")}</button></div>
+    ${c.text?`<pre class="prompt final">${esc(c.text)}</pre><button class="copy" id="candCopy" type="button">${tr("후보 모두 복사")}</button>`:""}</div>`;
+}
+function makeCands(key,n){
+  const list=LISTS[key],multi=Array.isArray(S.v[key]),save=multi?[...S.v[key]]:S.v[key];
+  const cur=multi?save[0]:save,rest=list.map(o=>o.id).filter(id=>id!==cur);
+  for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]];}
+  const ids=(cur?[cur,...rest]:rest).slice(0,n),parts=[];
+  ids.forEach((id,i)=>{S.v[key]=multi?[id]:id;parts.push(`#${i+1} ${plain(find(list,id))}\n${buildPrompt()}`);});
+  S.v[key]=save;
+  return parts.join("\n\n");
+}
+// Korean to English: the browser's own translator when it has one (free, stays on the device),
+// otherwise Google Translate opens with the text so it can be copied back
+async function koToEn(id){
+  const el=document.getElementById(id);if(!el)return;
+  const text=el.value.trim();
+  if(!text){toast(tr("먼저 칸에 글을 적어 주세요"));return;}
+  if(!hasHangul(text)){toast(tr("이미 영어예요"));return;}
+  try{
+    if("Translator" in self){
+      const o={sourceLanguage:"ko",targetLanguage:"en"};
+      if(await self.Translator.availability(o)!=="unavailable"){
+        toast(tr("영어로 바꾸는 중…"));
+        const t=await self.Translator.create(o),en=await t.translate(text);
+        const el2=document.getElementById(id)||el;el2.value=en;el2.dispatchEvent(new Event("input",{bubbles:true}));
+        toast(tr("영어로 바꿨어요"));return;
+      }
+    }
+  }catch(e){}
+  window.open("https://translate.google.com/?sl=ko&tl=en&op=translate&text="+encodeURIComponent(text),"_blank","noopener");
+  toast(tr("번역 창을 열었어요. 영어 문장을 복사해서 이 칸에 붙여 넣어 주세요"));
 }
 function modalHtml(){
   if(!S.modal)return "";
@@ -1399,6 +1627,7 @@ function renderMain(){
       <button class="linkbtn" id="logoutBtn">${tr("나가기")}</button></div>
   </div></header>
   <main class="wrap"><div class="layout"><div class="col">
+    <div class="mode" role="group" aria-label="${tr("만들 것")}">${[["video","🎬 영상"],["image","🖼️ 이미지"]].map(([m,l])=>`<button class="mbtn${S.v.mode===m?" on":""}" data-mode="${m}" aria-pressed="${S.v.mode===m}">${tr(l)}</button>`).join("")}</div>
     <nav class="steps" aria-label="steps">${STEPS.map((s,i)=>`<button class="chip${i===S.step?" on":""}${stepDone(i)?" done":""}" data-step="${i}"><span class="n">${i+1}</span>${stepText(i)[0]}</button>`).join("")}</nav>
     <section class="panel">
       <h2>${S.step+1}. ${stepText(S.step)[0]}</h2>
@@ -1417,7 +1646,7 @@ function renderMain(){
   <aside class="ai" aria-label="${tr("AI 바로가기")}">
     <div class="label">${tr("AI 바로가기")}</div>
     <p>${tr("누르면 복사 + 사이트 열기")}</p>
-    <div class="ai-list">${AI_TOOLS.map((a,i)=>`<a class="ai-btn" href="${a.url}" target="_blank" rel="noopener" data-ai="${i}" title="${a.name} (${a.by})" aria-disabled="${t?"false":"true"}"><span class="ai-ic">${AI_ICONS[a.name]||""}</span><span class="ai-nm">${a.name}</span><span class="go">↗</span></a>`).join("")}</div>
+    <div class="ai-list">${aiList().map((a,i)=>`<a class="ai-btn" href="${a.url}" target="_blank" rel="noopener" data-ai="${i}" title="${a.name} (${a.by})" aria-disabled="${t?"false":"true"}"><span class="ai-ic">${aiIcon(a)}</span><span class="ai-nm">${a.name}</span><span class="go">↗</span></a>`).join("")}</div>
   </aside>
   </div></main>
   ${S.user.google?`<div class="wrap acct"><span>${esc(S.user.email||S.user.name)}</span><button class="linkbtn" id="deleteAcct">${tr("계정 삭제")}</button></div>`:""}
@@ -1429,16 +1658,45 @@ function renderMain(){
 
 function bind(){
   const on=(id,fn)=>{const el=document.getElementById(id);if(el)el.onclick=fn;};
-  const go=i=>{S.step=i;S.pick=null;render();scrollTo(0,0);};
+  const go=i=>{S.step=i;S.pick=null;if(S.cand)S.cand.text=null;render();scrollTo(0,0);};
   app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
     const k=b.dataset.k,id=b.dataset.id,cur=S.v[k];
     if(Array.isArray(cur))S.v[k]=cur.includes(id)?cur.filter(x=>x!==id):[...cur,id];
     else if(k==="genre"){if(cur!==id){S.v.genre=id;S.v.subject=[];}}
     else if(k==="ratio"||k==="dur")S.v[k]=id;
     else S.v[k]=cur===id?null:id;
+    const was=Array.isArray(cur)?cur.includes(id):cur===id;
+    if(was&&k!=="genre"&&k!=="ratio"&&k!=="dur"){const o=find(k==="subject"?SUBJECTS[S.v.genre]:LISTS[k],id);if(o)toast(tr("빠졌어요: {n}",{n:plain(o)}));}
     render();
   });
   app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>go(+b.dataset.step));
+  app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{S.v.mode=b.dataset.mode;render();});
+  const castF=()=>{const g=id=>document.getElementById(id);const f=S.castForm||{size:null,ref:false};
+    return {name:g("castName")?g("castName").value:"",en:g("castEn")?g("castEn").value:"",size:f.size||null,ref:g("castRef")?g("castRef").checked:!!f.ref};};
+  app.querySelectorAll("[data-cast]").forEach(b=>b.onclick=()=>{const id=b.dataset.cast,c=S.v.cast,on=c.includes(id);S.v.cast=on?c.filter(x=>x!==id):[...c,id];
+    if(on){const it=CAST.find(x=>x.id===id);if(it)toast(tr("빠졌어요: {n}",{n:it.name}));}S.castForm=castF();render();});
+  app.querySelectorAll("[data-castdel]").forEach(b=>b.onclick=()=>{const id=b.dataset.castdel,it=CAST.find(c=>c.id===id);
+    if(!it||!confirm(tr("「{n}」을(를) 지울까요?",{n:it.name})))return;
+    CAST=CAST.filter(c=>c.id!==id);S.v.cast=S.v.cast.filter(x=>x!==id);if(S.castEdit===id){S.castEdit=null;S.castForm=null;}saveCast();render();toast(tr("지웠어요"));});
+  app.querySelectorAll("[data-castedit]").forEach(b=>b.onclick=()=>{const it=CAST.find(c=>c.id===b.dataset.castedit);if(!it)return;
+    S.castEdit=it.id;S.castForm={name:it.name,en:it.en,size:it.size||null,ref:!!it.ref};render();const fm=document.getElementById("castForm");if(fm)fm.scrollIntoView({block:"center"});});
+  app.querySelectorAll("[data-size]").forEach(b=>b.onclick=()=>{const f=castF();f.size=f.size===b.dataset.size?null:b.dataset.size;S.castForm=f;render();});
+  ["castName","castEn"].forEach(id=>{const el=document.getElementById(id);if(el)el.oninput=()=>{S.castForm=castF();};});
+  on("castCancel",()=>{S.castEdit=null;S.castForm=null;render();});
+  on("castSave",()=>{const f=castF(),n=f.name.trim(),e=f.en.trim();
+    if(!n||!e){toast(tr("이름과 생김새 설명을 모두 적어 주세요"));return;}
+    const item={name:n,en:e,size:f.size,ref:f.ref};
+    if(S.castEdit){const it=CAST.find(c=>c.id===S.castEdit);if(it)Object.assign(it,item);}
+    else{const id="c"+Date.now().toString(36);CAST.push({id,...item});S.v.cast=[...S.v.cast,id];}
+    if(hasHangul(e))setTimeout(()=>toast(tr("저장했어요 · 생김새가 한국어면 🌐 영어로 를 눌러 바꾸면 더 잘 나와요")),0);
+    S.castEdit=null;S.castForm=null;saveCast();render();toast(tr("저장했어요"));});
+  const rc=document.getElementById("refChk");if(rc)rc.onchange=e=>{S.v.ref=e.target.checked;S.castForm=castF();render();};
+  const ws=document.getElementById("whoSel");if(ws)ws.onchange=e=>{S.v.who=e.target.value||null;render();};
+  const ts=document.getElementById("tgtSel");if(ts)ts.onchange=e=>{S.v.target=e.target.value||null;render();};
+  const ad=document.getElementById("actDetail");if(ad)ad.oninput=e=>{S.v.actDetail=e.target.value;saveWork();liveUpdate();};
+  app.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>koToEn(b.dataset.tr));
+  on("candGo",()=>{const k=document.getElementById("candKey").value,n=+document.getElementById("candN").value;S.cand={key:k,n,text:makeCands(k,n)};render();});
+  on("candCopy",()=>{if(S.cand&&S.cand.text)copyText(S.cand.text,tr("후보 {n}개를 복사했어요",{n:S.cand.n}));});
   app.querySelectorAll(".seg").forEach(b=>b.onclick=()=>{S.pick=S.pick===b.dataset.seg?null:b.dataset.seg;render();});
   on("prevBtn",()=>go(Math.max(0,S.step-1)));
   on("nextBtn",()=>go(Math.min(LAST,S.step+1)));
@@ -1459,13 +1717,14 @@ function bind(){
   app.querySelectorAll(".ai-btn").forEach(a=>a.onclick=e=>{
     const t2=buildPrompt();
     if(!t2){e.preventDefault();toast(tr("먼저 항목을 골라 프롬프트를 만들어 주세요"));return;}
-    copyText(t2,tr("{name} 열기 · 프롬프트 복사됨",{name:AI_TOOLS[+a.dataset.ai].name}));
+    copyText(t2,tr("{name} 열기 · 프롬프트 복사됨",{name:aiList()[+a.dataset.ai].name}));
   });
   const ex=app.querySelector("[data-cust]");
-  if(ex)ex.oninput=e=>{S.custom[+e.target.dataset.cust]=e.target.value;saveWork();const lt=document.getElementById("liveText"),pv=previewHtml();
-    if(lt){lt.innerHTML=pv||tr("항목을 고르면 여기에 프롬프트가 바로 만들어져요.");lt.classList.toggle("empty",!pv);}};
+  if(ex)ex.oninput=e=>{S.custom[+e.target.dataset.cust]=e.target.value;saveWork();liveUpdate();};
 }
 
+function liveUpdate(){const lt=document.getElementById("liveText"),pv=previewHtml();
+  if(lt){lt.innerHTML=pv||tr("항목을 고르면 여기에 프롬프트가 바로 만들어져요.");lt.classList.toggle("empty",!pv);}}
 function render(){if(S.user){renderMain();saveWork();}else renderLogin();syncAds();}
 document.documentElement.lang=LANG;
 loadEnt();
